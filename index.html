@@ -2,30 +2,214 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的公开网页</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-      text-align: center;
-      padding: 80px 20px;
-    }
-    .card {
-      background: white;
-      max-width: 500px;
-      margin: auto;
-      padding: 35px;
-      border-radius: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a32">
+<title>我的小世界 | My Space</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+color:#202b43;background:#f4f6fc}
+a{text-decoration:none;color:inherit}
+header{height:72px;padding:0 max(calc((100% - 1120px)/2),6%);
+display:flex;align-items:center;justify-content:space-between;background:#101a32;color:white}
+.logo{font-weight:800;letter-spacing:2px;font-size:18px}
+.logo span{color:#91aaff}
+nav{display:flex;gap:28px;font-size:14px;color:#d7def3}
+nav a:hover{color:#91aaff}
+.hero{background:linear-gradient(130deg,#101a32,#202e55 65%,#394a7d);
+color:white;overflow:hidden;position:relative}
+.hero-inner{max-width:1120px;margin:auto;padding:85px 6% 90px;
+display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow{color:#a9bcff;font-size:12px;letter-spacing:3px;font-weight:700}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.2;margin:20px 0}
+.hero p{color:#c5cee4;line-height:2;max-width:480px}
+.btn{display:inline-block;margin-top:20px;padding:13px 25px;border-radius:30px;
+background:#829cff;color:#101a32;font-weight:700;font-size:14px;
+transition:.2s}
+.btn:hover{transform:translateY(-3px);background:#a9baff}
+.art{width:100%;max-width:440px;margin:auto;filter:drop-shadow(0 20px 35px #080e2570)}
+.section{max-width:1120px;margin:auto;padding:75px 6%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title small{color:#7186cf;letter-spacing:3px;font-weight:700}
+.section-title h2{font-size:30px;margin:10px 0}
+.section-title p{color:#8791a6;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border:1px solid #edf0f7;border-radius:18px;
+padding:25px 21px;transition:.25s;box-shadow:0 8px 28px #26365b08}
+.card:hover{transform:translateY(-7px);box-shadow:0 15px 35px #26365b15}
+.icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+font-size:23px;margin-bottom:18px}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{font-size:13px;color:#8992a5;line-height:1.8;margin:0}
+.about{background:white;border-radius:24px;padding:35px;
+display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about h2{font-size:27px}
+.about p{color:#7d879a;line-height:2;font-size:14px}
+.about-art{width:100%;max-width:340px;margin:auto;display:block}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project{background:white;border-radius:18px;overflow:hidden;border:1px solid #edf0f7}
+.project-art{height:145px;display:grid;place-items:center;font-size:55px}
+.project-body{padding:20px}
+.project-body h3{margin:0 0 8px;font-size:16px}
+.project-body p{font-size:13px;line-height:1.8;color:#8791a6}
+.contact{text-align:center;background:#e9edff;border-radius:24px;padding:45px 20px}
+.contact h2{font-size:27px}
+.contact p{color:#78839c;font-size:14px}
+footer{text-align:center;padding:28px;color:#929bb0;font-size:12px}
+@media(max-width:760px){
+ header{padding:0 5%;height:64px}
+ nav{gap:13px;font-size:12px}
+ .hero-inner{grid-template-columns:1fr;text-align:center;padding:65px 7%}
+ .hero p{margin:auto}
+ .art{max-width:300px}
+ .cards{grid-template-columns:repeat(2,1fr);gap:12px}
+ .card{padding:20px 16px}
+ .about{grid-template-columns:1fr;padding:25px}
+ .about-art{max-width:250px}
+ .projects{grid-template-columns:1fr}
+ .section{padding:55px 6%}
+}
+@media(max-width:380px){nav{gap:8px;font-size:11px}.cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>欢迎访问我的网页</h1>
-    <p>这是一个任何人都可以打开的公开网页。</p>
+
+<header>
+  <a class="logo" href="#">MY <span>SPACE.</span></a>
+  <nav>
+    <a href="#home">首页</a>
+    <a href="#features">探索</a>
+    <a href="#about">关于</a>
+    <a href="#projects">作品</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+  <div>
+    <div class="eyebrow">WELCOME TO MY WORLD</div>
+    <h1>探索属于<br>自己的小世界。</h1>
+    <p>这里是一个属于自己的小小空间。记录灵感，分享想法，收藏生活中的美好，也欢迎你的到来。</p>
+    <a class="btn" href="#features">开始探索&nbsp; →</a>
   </div>
+  <svg class="art" viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#b4c5ff"/><stop offset="1" stop-color="#657ee8"/>
+      </linearGradient>
+      <linearGradient id="island" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#a8c8d8"/><stop offset="1" stop-color="#617eb9"/>
+      </linearGradient>
+    </defs>
+    <circle cx="220" cy="165" r="122" fill="#829cff" opacity=".12"/>
+    <circle cx="220" cy="165" r="91" fill="url(#planet)"/>
+    <path d="M139 164 Q177 112 214 143 Q249 105 300 151 Q273 190 231 183 Q179 207 139 164" fill="#d7e3ff" opacity=".55"/>
+    <path d="M125 238 Q210 194 315 239 L286 270 Q211 291 146 267Z" fill="url(#island)"/>
+    <path d="M125 238 Q215 205 315 239 Q244 260 125 238" fill="#d2e6e9"/>
+    <path d="M190 224 Q190 175 215 175 Q240 175 240 224" fill="#324c79"/>
+    <path d="M201 224 V193 Q215 177 229 193 V224" fill="#f1cda7"/>
+    <path d="M206 190 Q215 169 235 190" fill="none" stroke="#e5efff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M172 230 Q170 202 184 193 Q199 204 194 231" fill="#81b4a8"/>
+    <path d="M181 220 L164 205 M183 213 L196 197" stroke="#b7e0ce" stroke-width="4" stroke-linecap="round"/>
+    <path d="M260 230 Q258 205 275 195 Q291 211 282 236" fill="#81b4a8"/>
+    <path d="M273 222 L256 207 M274 215 L289 202" stroke="#b7e0ce" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#fff">
+      <circle cx="76" cy="92" r="3"/><circle cx="342" cy="91" r="4"/>
+      <circle cx="354" cy="258" r="3"/><circle cx="90" cy="279" r="4"/>
+    </g>
+    <g stroke="#a9bcff" stroke-width="2" fill="none">
+      <path d="M83 155 l7 14 7-14 14-7-14-7-7-14-7 14-14 7z"/>
+      <path d="M345 145 l5 10 10 5-10 5-5 10-5-10-10-5 10-5z"/>
+    </g>
+    <path d="M104 112 Q65 49 151 38" stroke="#a9bcff" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+    <circle cx="151" cy="38" r="5" fill="#f3d5a3"/>
+  </svg>
+</div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-title">
+    <small>DISCOVER</small>
+    <h2>发现更多精彩</h2>
+    <p>从这里开始，探索这个小小的数字空间</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="#about">
+      <div class="icon" style="background:#e9edff">👤</div>
+      <h3>关于我</h3><p>认识这个空间的主人，了解这里的故事。</p>
+    </a>
+    <a class="card" href="#projects">
+      <div class="icon" style="background:#fff0e6">🎨</div>
+      <h3>灵感收藏</h3><p>收集创意、灵感与那些值得记录的瞬间。</p>
+    </a>
+    <a class="card" href="#projects">
+      <div class="icon" style="background:#e5f7ef">💻</div>
+      <h3>项目展示</h3><p>展示有趣的小作品与正在进行的尝试。</p>
+    </a>
+    <a class="card" href="#contact">
+      <div class="icon" style="background:#f1eaff">✉️</div>
+      <h3>联系交流</h3><p>欢迎交流想法，一起发现更多可能。</p>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div>
+      <div class="eyebrow">ABOUT THIS SPACE</div>
+      <h2>一个简单，却有温度的地方。</h2>
+      <p>互联网很大，这里只是其中一个小角落。希望它不仅是一个网页，也能成为记录想法、展示作品、分享兴趣的地方。</p>
+      <p>未来还会持续更新，加入更多有趣的内容。</p>
+    </div>
+    <svg class="about-art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+      <rect x="38" y="25" width="244" height="185" rx="22" fill="#e9edff"/>
+      <rect x="67" y="51" width="186" height="132" rx="12" fill="#fff"/>
+      <rect x="83" y="68" width="83" height="8" rx="4" fill="#8ea4f5"/>
+      <rect x="83" y="87" width="145" height="5" rx="2" fill="#e2e7f5"/>
+      <rect x="83" y="100" width="120" height="5" rx="2" fill="#e2e7f5"/>
+      <circle cx="185" cy="145" r="26" fill="#aabaff"/>
+      <path d="M170 151 Q185 116 201 151" fill="#6f88df"/>
+      <path d="M150 184 L180 161 L208 184" fill="#c5d0ff"/>
+      <circle cx="58" cy="190" r="12" fill="#f4c98e"/>
+      <circle cx="263" cy="44" r="9" fill="#f4c98e"/>
+      <path d="M42 42 l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#9eb0f5"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-title">
+    <small>MY COLLECTION</small>
+    <h2>内容与作品</h2>
+    <p>这里可以逐渐添加你自己的内容</p>
+  </div>
+  <div class="projects">
+    <div class="project">
+      <div class="project-art" style="background:#e9edff">🌌</div>
+      <div class="project-body"><h3>灵感空间</h3><p>收藏喜欢的设计、图片和创意。</p></div>
+    </div>
+    <div class="project">
+      <div class="project-art" style="background:#fff0e6">📚</div>
+      <div class="project-body"><h3>阅读记录</h3><p>记录读过的书籍与有趣的知识。</p></div>
+    </div>
+    <div class="project">
+      <div class="project-art" style="background:#e5f7ef">🚀</div>
+      <div class="project-body"><h3>创意实验室</h3><p>展示正在尝试的项目和小工具。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact">
+    <div style="font-size:35px">💌</div>
+    <h2>感谢你的到来</h2>
+    <p>每一次访问，都是一次小小的相遇。</p>
+    <a class="btn" href="#home">回到顶部 ↑</a>
+  </div>
+</section>
+
+<footer>© 2026 My Space · 用心搭建的个人小世界</footer>
 </body>
 </html>
-
